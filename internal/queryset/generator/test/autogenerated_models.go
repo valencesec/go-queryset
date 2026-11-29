@@ -21,17 +21,9 @@ type BlogQuerySet struct {
 	db *gorm.DB
 }
 
-// NewBlogQuerySet constructs new BlogQuerySet
-//
-// Deprecated: use NewBlogQuerySetWithContext(ctx, db) instead, so the request context (cancellation, deadlines, tracing) reaches every query. Replace NewBlogQuerySet(db) with NewBlogQuerySetWithContext(ctx, db).
-func NewBlogQuerySet(db *gorm.DB) BlogQuerySet {
-	return BlogQuerySet{
-		db: db.Model(&Blog{}),
-	}
-}
-
-// NewBlogQuerySetWithContext constructs new BlogQuerySet bound to ctx
-func NewBlogQuerySetWithContext(ctx context.Context, db *gorm.DB) BlogQuerySet {
+// NewBlogQuerySet constructs new BlogQuerySet bound to ctx. The context is
+// propagated to every query built from the returned queryset.
+func NewBlogQuerySet(ctx context.Context, db *gorm.DB) BlogQuerySet {
 	return BlogQuerySet{
 		db: db.WithContext(ctx).Model(&Blog{}),
 	}
@@ -506,17 +498,9 @@ type CheckReservedKeywordsQuerySet struct {
 	db *gorm.DB
 }
 
-// NewCheckReservedKeywordsQuerySet constructs new CheckReservedKeywordsQuerySet
-//
-// Deprecated: use NewCheckReservedKeywordsQuerySetWithContext(ctx, db) instead, so the request context (cancellation, deadlines, tracing) reaches every query. Replace NewCheckReservedKeywordsQuerySet(db) with NewCheckReservedKeywordsQuerySetWithContext(ctx, db).
-func NewCheckReservedKeywordsQuerySet(db *gorm.DB) CheckReservedKeywordsQuerySet {
-	return CheckReservedKeywordsQuerySet{
-		db: db.Model(&CheckReservedKeywords{}),
-	}
-}
-
-// NewCheckReservedKeywordsQuerySetWithContext constructs new CheckReservedKeywordsQuerySet bound to ctx
-func NewCheckReservedKeywordsQuerySetWithContext(ctx context.Context, db *gorm.DB) CheckReservedKeywordsQuerySet {
+// NewCheckReservedKeywordsQuerySet constructs new CheckReservedKeywordsQuerySet bound to ctx. The context is
+// propagated to every query built from the returned queryset.
+func NewCheckReservedKeywordsQuerySet(ctx context.Context, db *gorm.DB) CheckReservedKeywordsQuerySet {
 	return CheckReservedKeywordsQuerySet{
 		db: db.WithContext(ctx).Model(&CheckReservedKeywords{}),
 	}
@@ -859,17 +843,9 @@ type PostQuerySet struct {
 	db *gorm.DB
 }
 
-// NewPostQuerySet constructs new PostQuerySet
-//
-// Deprecated: use NewPostQuerySetWithContext(ctx, db) instead, so the request context (cancellation, deadlines, tracing) reaches every query. Replace NewPostQuerySet(db) with NewPostQuerySetWithContext(ctx, db).
-func NewPostQuerySet(db *gorm.DB) PostQuerySet {
-	return PostQuerySet{
-		db: db.Model(&Post{}),
-	}
-}
-
-// NewPostQuerySetWithContext constructs new PostQuerySet bound to ctx
-func NewPostQuerySetWithContext(ctx context.Context, db *gorm.DB) PostQuerySet {
+// NewPostQuerySet constructs new PostQuerySet bound to ctx. The context is
+// propagated to every query built from the returned queryset.
+func NewPostQuerySet(ctx context.Context, db *gorm.DB) PostQuerySet {
 	return PostQuerySet{
 		db: db.WithContext(ctx).Model(&Post{}),
 	}
@@ -1483,17 +1459,9 @@ type UserQuerySet struct {
 	db *gorm.DB
 }
 
-// NewUserQuerySet constructs new UserQuerySet
-//
-// Deprecated: use NewUserQuerySetWithContext(ctx, db) instead, so the request context (cancellation, deadlines, tracing) reaches every query. Replace NewUserQuerySet(db) with NewUserQuerySetWithContext(ctx, db).
-func NewUserQuerySet(db *gorm.DB) UserQuerySet {
-	return UserQuerySet{
-		db: db.Model(&User{}),
-	}
-}
-
-// NewUserQuerySetWithContext constructs new UserQuerySet bound to ctx
-func NewUserQuerySetWithContext(ctx context.Context, db *gorm.DB) UserQuerySet {
+// NewUserQuerySet constructs new UserQuerySet bound to ctx. The context is
+// propagated to every query built from the returned queryset.
+func NewUserQuerySet(ctx context.Context, db *gorm.DB) UserQuerySet {
 	return UserQuerySet{
 		db: db.WithContext(ctx).Model(&User{}),
 	}

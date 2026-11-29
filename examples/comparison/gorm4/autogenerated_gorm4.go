@@ -20,17 +20,9 @@ type UserQuerySet struct {
 	db *gorm.DB
 }
 
-// NewUserQuerySet constructs new UserQuerySet
-//
-// Deprecated: use NewUserQuerySetWithContext(ctx, db) instead, so the request context (cancellation, deadlines, tracing) reaches every query. Replace NewUserQuerySet(db) with NewUserQuerySetWithContext(ctx, db).
-func NewUserQuerySet(db *gorm.DB) UserQuerySet {
-	return UserQuerySet{
-		db: db.Model(&User{}),
-	}
-}
-
-// NewUserQuerySetWithContext constructs new UserQuerySet bound to ctx
-func NewUserQuerySetWithContext(ctx context.Context, db *gorm.DB) UserQuerySet {
+// NewUserQuerySet constructs new UserQuerySet bound to ctx. The context is
+// propagated to every query built from the returned queryset.
+func NewUserQuerySet(ctx context.Context, db *gorm.DB) UserQuerySet {
 	return UserQuerySet{
 		db: db.WithContext(ctx).Model(&User{}),
 	}

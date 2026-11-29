@@ -20,17 +20,9 @@ type ExampleQuerySet struct {
 	db *gorm.DB
 }
 
-// NewExampleQuerySet constructs new ExampleQuerySet
-//
-// Deprecated: use NewExampleQuerySetWithContext(ctx, db) instead, so the request context (cancellation, deadlines, tracing) reaches every query. Replace NewExampleQuerySet(db) with NewExampleQuerySetWithContext(ctx, db).
-func NewExampleQuerySet(db *gorm.DB) ExampleQuerySet {
-	return ExampleQuerySet{
-		db: db.Model(&Example{}),
-	}
-}
-
-// NewExampleQuerySetWithContext constructs new ExampleQuerySet bound to ctx
-func NewExampleQuerySetWithContext(ctx context.Context, db *gorm.DB) ExampleQuerySet {
+// NewExampleQuerySet constructs new ExampleQuerySet bound to ctx. The context is
+// propagated to every query built from the returned queryset.
+func NewExampleQuerySet(ctx context.Context, db *gorm.DB) ExampleQuerySet {
 	return ExampleQuerySet{
 		db: db.WithContext(ctx).Model(&Example{}),
 	}

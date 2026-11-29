@@ -21,17 +21,9 @@ const qsCode = `
 	  db *gorm.DB
   }
 
-  // New{{ .Name }} constructs new {{ .Name }}
-  //
-  // Deprecated: use New{{ .Name }}WithContext(ctx, db) instead, so the request context (cancellation, deadlines, tracing) reaches every query. Replace New{{ .Name }}(db) with New{{ .Name }}WithContext(ctx, db).
-  func New{{ .Name }}(db *gorm.DB) {{ .Name }} {
-	  return {{ .Name }}{
-		  db: db.Model(&{{ .StructName }}{}),
-	  }
-  }
-
-  // New{{ .Name }}WithContext constructs new {{ .Name }} bound to ctx
-  func New{{ .Name }}WithContext(ctx context.Context, db *gorm.DB) {{ .Name }} {
+  // New{{ .Name }} constructs new {{ .Name }} bound to ctx. The context is
+  // propagated to every query built from the returned queryset.
+  func New{{ .Name }}(ctx context.Context, db *gorm.DB) {{ .Name }} {
 	  return {{ .Name }}{
 		  db: db.WithContext(ctx).Model(&{{ .StructName }}{}),
 	  }
