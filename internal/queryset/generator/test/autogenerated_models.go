@@ -2,6 +2,7 @@
 package test
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"strings"
@@ -20,15 +21,18 @@ type BlogQuerySet struct {
 	db *gorm.DB
 }
 
-// NewBlogQuerySet constructs new BlogQuerySet
-func NewBlogQuerySet(db *gorm.DB) BlogQuerySet {
+// NewBlogQuerySet constructs new BlogQuerySet bound to ctx. The context is
+// propagated to every query built from the returned queryset.
+func NewBlogQuerySet(ctx context.Context, db *gorm.DB) BlogQuerySet {
 	return BlogQuerySet{
-		db: db.Model(&Blog{}),
+		db: db.WithContext(ctx).Model(&Blog{}),
 	}
 }
 
 func (qs BlogQuerySet) w(db *gorm.DB) BlogQuerySet {
-	return NewBlogQuerySet(db)
+	return BlogQuerySet{
+		db: db.Model(&Blog{}),
+	}
 }
 
 func (qs BlogQuerySet) Select(fields ...BlogDBSchemaField) BlogQuerySet {
@@ -494,15 +498,18 @@ type CheckReservedKeywordsQuerySet struct {
 	db *gorm.DB
 }
 
-// NewCheckReservedKeywordsQuerySet constructs new CheckReservedKeywordsQuerySet
-func NewCheckReservedKeywordsQuerySet(db *gorm.DB) CheckReservedKeywordsQuerySet {
+// NewCheckReservedKeywordsQuerySet constructs new CheckReservedKeywordsQuerySet bound to ctx. The context is
+// propagated to every query built from the returned queryset.
+func NewCheckReservedKeywordsQuerySet(ctx context.Context, db *gorm.DB) CheckReservedKeywordsQuerySet {
 	return CheckReservedKeywordsQuerySet{
-		db: db.Model(&CheckReservedKeywords{}),
+		db: db.WithContext(ctx).Model(&CheckReservedKeywords{}),
 	}
 }
 
 func (qs CheckReservedKeywordsQuerySet) w(db *gorm.DB) CheckReservedKeywordsQuerySet {
-	return NewCheckReservedKeywordsQuerySet(db)
+	return CheckReservedKeywordsQuerySet{
+		db: db.Model(&CheckReservedKeywords{}),
+	}
 }
 
 func (qs CheckReservedKeywordsQuerySet) Select(fields ...CheckReservedKeywordsDBSchemaField) CheckReservedKeywordsQuerySet {
@@ -836,15 +843,18 @@ type PostQuerySet struct {
 	db *gorm.DB
 }
 
-// NewPostQuerySet constructs new PostQuerySet
-func NewPostQuerySet(db *gorm.DB) PostQuerySet {
+// NewPostQuerySet constructs new PostQuerySet bound to ctx. The context is
+// propagated to every query built from the returned queryset.
+func NewPostQuerySet(ctx context.Context, db *gorm.DB) PostQuerySet {
 	return PostQuerySet{
-		db: db.Model(&Post{}),
+		db: db.WithContext(ctx).Model(&Post{}),
 	}
 }
 
 func (qs PostQuerySet) w(db *gorm.DB) PostQuerySet {
-	return NewPostQuerySet(db)
+	return PostQuerySet{
+		db: db.Model(&Post{}),
+	}
 }
 
 func (qs PostQuerySet) Select(fields ...PostDBSchemaField) PostQuerySet {
@@ -1449,15 +1459,18 @@ type UserQuerySet struct {
 	db *gorm.DB
 }
 
-// NewUserQuerySet constructs new UserQuerySet
-func NewUserQuerySet(db *gorm.DB) UserQuerySet {
+// NewUserQuerySet constructs new UserQuerySet bound to ctx. The context is
+// propagated to every query built from the returned queryset.
+func NewUserQuerySet(ctx context.Context, db *gorm.DB) UserQuerySet {
 	return UserQuerySet{
-		db: db.Model(&User{}),
+		db: db.WithContext(ctx).Model(&User{}),
 	}
 }
 
 func (qs UserQuerySet) w(db *gorm.DB) UserQuerySet {
-	return NewUserQuerySet(db)
+	return UserQuerySet{
+		db: db.Model(&User{}),
+	}
 }
 
 func (qs UserQuerySet) Select(fields ...UserDBSchemaField) UserQuerySet {

@@ -2,6 +2,7 @@
 package models
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"strings"
@@ -19,15 +20,18 @@ type ExampleQuerySet struct {
 	db *gorm.DB
 }
 
-// NewExampleQuerySet constructs new ExampleQuerySet
-func NewExampleQuerySet(db *gorm.DB) ExampleQuerySet {
+// NewExampleQuerySet constructs new ExampleQuerySet bound to ctx. The context is
+// propagated to every query built from the returned queryset.
+func NewExampleQuerySet(ctx context.Context, db *gorm.DB) ExampleQuerySet {
 	return ExampleQuerySet{
-		db: db.Model(&Example{}),
+		db: db.WithContext(ctx).Model(&Example{}),
 	}
 }
 
 func (qs ExampleQuerySet) w(db *gorm.DB) ExampleQuerySet {
-	return NewExampleQuerySet(db)
+	return ExampleQuerySet{
+		db: db.Model(&Example{}),
+	}
 }
 
 func (qs ExampleQuerySet) Select(fields ...ExampleDBSchemaField) ExampleQuerySet {

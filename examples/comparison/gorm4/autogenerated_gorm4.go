@@ -2,6 +2,7 @@
 package gorm4
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"strings"
@@ -19,15 +20,18 @@ type UserQuerySet struct {
 	db *gorm.DB
 }
 
-// NewUserQuerySet constructs new UserQuerySet
-func NewUserQuerySet(db *gorm.DB) UserQuerySet {
+// NewUserQuerySet constructs new UserQuerySet bound to ctx. The context is
+// propagated to every query built from the returned queryset.
+func NewUserQuerySet(ctx context.Context, db *gorm.DB) UserQuerySet {
 	return UserQuerySet{
-		db: db.Model(&User{}),
+		db: db.WithContext(ctx).Model(&User{}),
 	}
 }
 
 func (qs UserQuerySet) w(db *gorm.DB) UserQuerySet {
-	return NewUserQuerySet(db)
+	return UserQuerySet{
+		db: db.Model(&User{}),
+	}
 }
 
 func (qs UserQuerySet) Select(fields ...UserDBSchemaField) UserQuerySet {

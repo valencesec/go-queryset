@@ -21,15 +21,18 @@ const qsCode = `
 	  db *gorm.DB
   }
 
-  // New{{ .Name }} constructs new {{ .Name }}
-  func New{{ .Name }}(db *gorm.DB) {{ .Name }} {
+  // New{{ .Name }} constructs new {{ .Name }} bound to ctx. The context is
+  // propagated to every query built from the returned queryset.
+  func New{{ .Name }}(ctx context.Context, db *gorm.DB) {{ .Name }} {
 	  return {{ .Name }}{
-		  db: db.Model(&{{ .StructName }}{}),
+		  db: db.WithContext(ctx).Model(&{{ .StructName }}{}),
 	  }
   }
 
   func (qs {{ .Name }}) w(db *gorm.DB) {{ .Name }} {
-	  return New{{ .Name }}(db)
+	  return {{ .Name }}{
+		  db: db.Model(&{{ .StructName }}{}),
+	  }
   }
 
   func (qs {{ .Name }}) Select(fields ...{{ $ft }}) {{ .Name }} {
